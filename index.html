@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Plowing Complaints | Double A workflow demo</title>
+<style>
+:root{color-scheme:light;--navy:#14262e;--bg:#f2f5f4;--ink:#192e32;--soft:#53686c;--line:#d8e2df;--green:#1b654c;--white:#fff;font:15px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(1.65rem,4vw,2.15rem);line-height:1.2}h2{font-size:1.25rem}h3{font-size:1rem}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #287aac;outline-offset:2px}[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:211px minmax(0,1fr);min-height:100vh}
+nav{background:var(--navy);color:#d4e0de;padding:24px 16px}.brand{display:flex;align-items:center;gap:9px;color:white;font-weight:760;line-height:1.22}.monogram{display:grid;place-items:center;background:#c6edda;color:#113a2e;border-radius:10px;width:37px;height:37px;font-weight:850}.site{margin:22px 0 24px;padding:9px;border-top:1px solid #37515a;border-bottom:1px solid #37515a;color:#bcd0ce}.nav-item{display:block;padding:7px 8px}.sub{margin-left:14px}.current{background:#214c41;border-radius:6px;color:#e0ffec;font-weight:700}
+main{min-width:0;padding:24px clamp(16px,3vw,39px) 40px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.muted,small,time{color:var(--soft)}.eyebrow{margin-bottom:5px;font-size:.87rem;color:var(--soft)}.tabs{display:flex;gap:24px;overflow:auto;white-space:nowrap;border-bottom:1px solid var(--line);margin:16px 0}.tabs span{padding:9px 0;color:var(--soft)}.tabs [aria-current]{border-bottom:3px solid var(--green);color:var(--green);font-weight:750}.demo{font-size:.85rem;border:1px solid var(--line);padding:4px 8px;border-radius:5px;background:white}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.metric{display:grid;justify-items:start;gap:3px;background:white;border:1px solid var(--line);border-top:3px solid #7da99b;border-radius:9px;padding:10px 12px;text-align:left;color:var(--soft)}.metric strong{font-size:1.45rem;line-height:1;color:var(--ink)}.metric[aria-pressed=true]{border-color:var(--green);background:#ecf7f1}
+.box{background:white;border:1px solid var(--line);border-radius:10px}.toolbar{display:grid;grid-template-columns:minmax(130px,2fr) repeat(3,minmax(120px,1fr)) auto;align-items:end;gap:9px;padding:14px}.toolbar label,label{display:grid;gap:4px;font-size:.9rem;font-weight:650}input,select,textarea{width:100%;min-width:0;padding:7px 8px;color:var(--ink);border:1px solid #a8bbb5;border-radius:6px;background:white}textarea{min-height:128px;resize:vertical}.button{padding:7px 10px;background:white;border:1px solid #a8bbb5;border-radius:6px;color:var(--ink);font-weight:660}.primary,.button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}.action{color:var(--green);border:1px solid #a8bbb5;background:white;border-radius:6px;padding:5px 8px;font-weight:690;white-space:nowrap}.table-wrap{overflow:auto;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem;min-width:1020px}th,td{padding:10px 9px;border-bottom:1px solid #e6edeb}th{background:#eff4f2;color:var(--soft);white-space:nowrap}td:nth-child(5){min-width:134px}td:nth-child(9){min-width:86px}tbody tr:hover{background:#f7faf8}.badge{display:inline-block;border-radius:5px;padding:3px 6px;white-space:nowrap;font-size:.8rem;font-weight:680;background:#edf1f1;color:#37545a}.open{background:#e6f0f7;color:#295779}.review{background:#e9eaf8;color:#434780}.follow{background:#e4f4f4;color:#145e66}.work{background:#fff1dc;color:#7c4b10}.done{background:#e5f3e9;color:#1a6143}.urgent{background:#fbe8e4;color:#8e382b}.list-footer{padding:10px 14px;color:var(--soft)}
+dialog{width:min(740px,100%);height:100dvh;max-height:none;max-width:none;margin:0 0 0 auto;padding:0;border:0;border-left:1px solid var(--line);color:var(--ink);background:#f8faf9;box-shadow:-12px 0 42px #152b2e35}dialog::backdrop{background:#14262e69}.case-head{position:sticky;top:0;background:white;padding:15px 20px;z-index:1;border-bottom:1px solid var(--line)}.case-body{padding:16px 20px 28px;display:grid;gap:13px}.section{padding:13px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick dt{color:var(--soft);font-size:.83rem}.quick dd{font-weight:650}.proposal{background:#edf7f2;border-color:#bddaca}.section p,dd{overflow-wrap:anywhere;white-space:pre-wrap}.timeline{list-style:none;padding:0 0 0 13px;margin:10px 0 0;border-left:2px solid var(--line)}.timeline li{padding:0 0 12px}.timeline li:last-child{padding-bottom:0}.timeline p{margin-top:3px}.timeline time{font-size:.82rem}.form-grid{display:grid;gap:9px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:center;gap:7px}.check input{width:auto}.confirmation{background:#edf7f2}.confirmation p{margin:6px 0}.error{color:#8e382b;font-size:.9rem}legend{font-weight:690}fieldset{border:0;padding:0;margin:0;min-width:0}
+@media(max-width:1000px){.shell{grid-template-columns:166px minmax(0,1fr)}.toolbar{grid-template-columns:repeat(2,minmax(120px,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.shell{display:block}nav{padding:10px 16px}.site,.nav-items{display:none}main{padding-top:14px}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:8px}.quick{grid-template-columns:1fr 1fr}.case-head,.case-body{padding-inline:13px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Software reference navigation">
+  <div class="brand"><span class="monogram">AA</span><span>Double A<br>Software</span></div>
+  <div class="site"><small style="color:inherit">Headquarters</small><br>Clarence Center</div>
+  <div class="nav-items"><span class="nav-item">Overview</span><span class="nav-item">Clients</span><span class="nav-item">Inquiries</span><span class="nav-item">Operations</span><span class="nav-item sub">Landscaping</span><span class="nav-item sub">Lawncare</span><span class="nav-item sub current" aria-current="page">Snow Plowing</span><span class="nav-item sub">Truck Salting</span><span class="nav-item">Tasks</span><span class="nav-item">Settings</span></div>
+</nav>
+<main>
+  <p class="eyebrow">Operations / Snow Plowing</p>
+  <div class="row between"><h1>Snow Plowing Schedule</h1><span class="demo">2026–27 · Workflow demo</span></div>
+  <div class="tabs" aria-label="Snow Plowing sections"><span>Route</span><span>Job List</span><span>Scheduling</span><span>Data</span><span>Inactive</span><span aria-current="page">Complaints</span><span>Rating</span><span>Email</span></div>
+  <section id="metrics" class="metrics" aria-label="Complaint counters"></section>
+  <section class="box" aria-label="Complaint list">
+    <div class="toolbar">
+      <label>Search<input id="search" type="search" placeholder="Client, address, or complaint"></label>
+      <label>Status<select id="status"></select></label>
+      <label>Team Lead<select id="team"></select></label>
+      <label>Sort<select id="sort"><option value="old">Oldest first</option><option value="new">Newest first</option></select></label>
+      <button class="button" id="reset" type="button">Reset demo</button>
+    </div>
+    <div class="table-wrap" tabindex="0" aria-label="Scrollable complaint table">
+      <table><thead><tr><th scope="col">Opened</th><th scope="col">Days Open</th><th scope="col">Client</th><th scope="col">Address</th><th scope="col">Reason / Notes</th><th scope="col">Status</th><th scope="col">Latest Update</th><th scope="col">Priority</th><th scope="col">Assigned To</th><th scope="col">Team Lead</th><th scope="col">History</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p class="list-footer" id="total" aria-live="polite"></p>
+  </section>
+</main>
+</div>
+<dialog id="case" aria-labelledby="case-title">
+  <div class="case-head row between"><div><small id="case-id"></small><h2 id="case-title"></h2></div><button class="button" type="button" id="close-panel">Back to complaints</button></div>
+  <div id="case-body" class="case-body"></div>
+</dialog>
+<script>
+'use strict';
+const CSR = 'CSR', LEAD = 'Team Lead', OM = 'Operations Manager';
+const OPEN = 'Open', REVIEW = 'Complaint Review', FOLLOW = 'Resolution Follow-Up';
+const WORK = 'In Progress', RESOLVED = 'Resolved', CLOSED = 'Closed';
+const statuses = [OPEN, REVIEW, FOLLOW, WORK, RESOLVED, CLOSED];
+const classes = ['open','review','follow','work','done','done'];
+const priorities = ['Low','Medium','Urgent'];
+const actions = {
+  update:'Update Complaint', assign:'Send to Team Lead', ack:'Acknowledge',
+  propose:'Propose Resolution', response:'Record Customer Response', back:'Return to Team Lead',
+  verify:'Mark Resolved', final:'Record Final Follow-Up', close:'Close Complaint',
+  escalate:'Escalate to Operations Manager', route:'Record Decision and Send'
+};
+const responseNames = {
+  unreachable:'Unable to reach', pending:'Decision pending', work:'Accepted · Work still needed',
+  'next-service':'Accepted - Next service',
+  complete:'Accepted · Work complete or no work needed', declined:'Declined or issue still outstanding'
+};
+const finalResponseNames = {
+  complete:'Outcome communicated', 'no-follow-up':'No follow-up necessary',
+  unreachable:'Unable to reach', pending:'Follow-up needed', declined:'Customer says issue persists'
+};
+const contactMethods = ['Call','Text','Email'];
+const filters = [
+  ['out','Outstanding (unresolved)'],['new','New, not yet worked'],['3','Open 3+ days'],
+  ['7','Open 7+ days'],['done','Resolved / closed']
+];
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const opt = (value,label,selected) => '<option value="'+esc(value)+'"'+(value===selected?' selected':'')+'>'+esc(label)+'</option>';
+const dateLabel = value => value ? new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value)) : '';
+const clock = () => new Date().toISOString();
+let cases, active, draft, pending, focusRow;
+function sample(id, date, age, client, address, reason, status, priority, owner, team, extra={}) {
+  const history = [{actor:CSR, title:'Complaint opened', at:date+'T14:00:00Z', detail:reason}];
+  if (extra.proposal) history.push({actor:LEAD,title:'Resolution proposed and sent to CSR',at:date+'T16:00:00Z',detail:extra.proposal.notes});
+  return {id,date,age,client,address,reason,status,priority,owner,team,history,due:'',next:'',proposal:null,spring:'',finalComplete:false,...extra};
+}
+function reset() {
+  cases = [
+    sample(1042,'2026-11-30',0,'Jordan Smith','12 Sample Lane','Turf damage along driveway',OPEN,'Medium',CSR,'North Route',{next:'Assign to Team Lead'}),
+    sample(1036,'2026-11-26',4,'Morgan Lee','48 Example Drive','Snow piled near garage',FOLLOW,'Medium',CSR,'South Route',{proposal:{notes:'Crew can return to clear the garage approach on the next service visit.',spring:''},next:'Call customer about the proposed return visit',due:'2026-12-01'}),
+    sample(1029,'2026-11-22',8,'Casey Miller','71 Demo Court','Plow damage to lawn edge',WORK,'Low',LEAD,'North Route',{spring:'2027-04-12',next:'Review scheduled spring repair',due:'2027-04-12'}),
+    sample(1045,'2026-11-30',0,'Riley Adams','8 Test Avenue','Access issue after service',OPEN,'Urgent',LEAD,'South Route',{next:'Acknowledge receipt'}),
+    sample(1031,'2026-11-25',5,'Taylor Green','33 Practice Road','Garage approach cleared',RESOLVED,'Low',CSR,'North Route',{next:'Communicate verified outcome to customer'}),
+    sample(1018,'2026-11-20',10,'Jamie Reed','90 Mockup Way','Missed section corrected',CLOSED,'Low',CSR,'South Route',{finalComplete:true})
+  ];
+  $('search').value=''; $('team').value=''; $('status').value='out'; $('sort').value='old';
+  renderList();
+}
+function matches(item, filter) {
+  const outstanding = item.status !== RESOLVED && item.status !== CLOSED;
+  if (filter==='out') return outstanding;
+  if (filter==='new') return item.status===OPEN;
+  if (filter==='done') return !outstanding;
+  if (filter==='3'||filter==='7') return outstanding && !item.spring && item.age >= Number(filter);
+  return !filter || item.status===filter;
+}
+function chip(status) {
+  return '<span class="badge '+classes[statuses.indexOf(status)]+'">'+esc(status)+'</span>';
+}
+function renderList() {
+  const search = $('search').value.trim().toLowerCase();
+  const team = $('team').value, filter = $('status').value, sort = $('sort').value;
+  const base = cases.filter(item => (!team || team===item.team) &&
+    [item.id,item.client,item.address,item.reason].some(value=>String(value).toLowerCase().includes(search)));
+  $('metrics').innerHTML = filters.map(([key,name])=>
+    '<button class="metric" type="button" data-filter="'+key+'" aria-pressed="'+(filter===key)+'"><strong>'+
+    base.filter(item=>matches(item,key)).length+'</strong><span>'+esc(name)+'</span></button>').join('');
+  const visible = base.filter(item=>matches(item,filter)).sort((a,b)=>
+    sort==='old' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+  $('rows').innerHTML = visible.length ? visible.map(item=>
+    '<tr><td>'+dateLabel(item.date)+'</td><td>'+(item.spring?'Spring hold':item.status===CLOSED||item.status===RESOLVED?'—':item.age+' days')+
+    '</td><td>'+esc(item.client)+'</td><td>'+esc(item.address)+'</td><td>'+esc(item.reason)+'</td><td>'+chip(item.status)+
+    '</td><td>'+esc(item.history.at(-1).title)+'</td><td><span class="badge '+(item.priority==='Urgent'?'urgent':'')+'">'+esc(item.priority)+
+    '</span></td><td>'+esc(item.owner)+'</td><td>'+esc(item.team)+'</td><td><button class="action" data-id="'+item.id+
+    '" aria-label="Activity history and notes for '+esc(item.client)+'">History</button></td></tr>').join('') :
+    '<tr><td colspan="11">No complaints match these filters.</td></tr>';
+  $('total').textContent = visible.length+' '+(visible.length===1?'complaint':'complaints');
+}
+function keysFor(item) {
+  if (item.status===CLOSED) return [];
+  if (item.owner===OM) return ['update','route'];
+  if (item.owner===LEAD && item.status===OPEN) return ['ack'];
+  if (item.owner===LEAD && item.status===REVIEW) return ['update','propose','escalate'];
+  if (item.owner===LEAD && item.status===WORK) return ['update','verify','escalate'];
+  if (item.owner===CSR && item.status===FOLLOW) return ['response','update','back','escalate'];
+  if (item.owner===CSR && item.status===RESOLVED) return ['final','update','back','escalate',...(item.finalComplete?['close']:[])];
+  return ['update','assign','escalate'];
+}
+function teamLeadReview(action) {
+  return active.owner===LEAD && active.status===REVIEW && ['update','propose'].includes(action);
+}
+function clearDraft() {
+  const springDate = active.status===REVIEW ? active.reviewSpring || '' : '';
+  draft = {
+    action:keysFor(active)[0], notes:'', priority:active.priority, date:springDate,
+    spring:Boolean(springDate), method:'Call', response:'', dest:'', task:''
+  };
+}
+function openCase(id,button) {
+  active = cases.find(item=>item.id===id);
+  focusRow = button;
+  pending = null;
+  clearDraft();
+  renderCase();
+  $('case').showModal();
+}
+function quick(label,value) {
+  return '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>';
+}
+function renderCase() {
+  $('case-id').textContent = 'Complaint #'+active.id+' · '+active.client+' · '+active.address;
+  $('case-title').textContent = active.reason;
+  const history = active.history.map(entry=>
+    '<li><time datetime="'+esc(entry.at)+'">'+esc(new Date(entry.at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+
+    '</time> · <small>'+esc(entry.actor)+'</small><h3>'+esc(entry.title)+'</h3>'+
+    (entry.detail?'<p>'+esc(entry.detail)+'</p>':'')+'</li>').join('');
+  $('case-body').innerHTML =
+    '<section class="box section"><div class="row">'+chip(active.status)+'<span class="badge">'+esc(active.priority)+' priority</span>'+
+    (active.spring?'<span class="badge work">Repair in Spring · Aging paused</span>':'')+
+    '</div><dl class="quick" style="margin-top:10px">'+quick('Assigned to',active.owner)+quick('Next action',active.next||'Review the complaint record')+
+    quick('Due',dateLabel(active.due)||'—')+'</dl></section>'+
+    '<section class="box section"><h3>Complaint history &amp; notes</h3><ol class="timeline">'+history+'</ol></section>'+
+    (active.proposal?'<section class="box section proposal"><h3>Latest resolution proposal</h3><p>'+esc(active.proposal.notes)+'</p>'+
+      (active.proposal.spring?'<p>Spring review · '+dateLabel(active.proposal.spring)+'</p>':'')+'</section>':'')+
+    '<section id="composer" class="box section"></section>';
+  renderComposer();
+}
+function selectField(name,label,options,required=true) {
+  return '<label>'+esc(label)+'<select name="'+name+'"'+(required?' required':'')+'>'+
+    options.map(option=>opt(option[0],option[1],draft[name])).join('')+'</select></label>';
+}
+function dateField(label,required) {
+  return '<label>'+esc(label)+'<input type="date" name="date" value="'+esc(draft.date)+'"'+(required?' required':'')+'></label>';
+}
+function renderComposer() {
+  const node = $('composer');
+  if (pending) {
+    node.className='box section confirmation';
+    node.innerHTML='<h3 tabindex="-1" id="review-title">Review before posting</h3><p><strong>'+esc(pending.title)+'</strong></p>'+
+      '<p>'+esc(pending.detail)+'</p><div class="row"><button class="button" data-click="cancel">Back</button>'+
+      '<button class="button primary" data-click="confirm">Confirm and post</button></div>';
+    return;
+  }
+  node.className='box section';
+  const keys=keysFor(active);
+  if (!keys.length) { node.innerHTML='<p>This complaint is closed.</p>'; return; }
+  if (keys.length===1 && keys[0]==='ack') {
+    node.innerHTML='<h3>Team Lead receipt</h3><p>Acknowledging moves this complaint to Complaint Review.</p>'+
+      '<button class="button primary" data-click="ack" style="margin-top:8px">Acknowledge</button>';
+    return;
+  }
+  const action=draft.action;
+  let extra='';
+  const review = teamLeadReview(action);
+  if (review) {
+    extra+='<label class="check"><input type="checkbox" name="spring"'+(draft.spring?' checked':'')+'>Repair in Spring</label>';
+  }
+  if (action==='response'||action==='final') {
+    const responses=Object.entries(action==='response' ? responseNames : finalResponseNames)
+      .filter(([key]) => key!=='complete' || action==='final' || !active.proposal?.spring);
+    extra+=selectField('response','Customer response',[['','Choose a response'],...responses]);
+    if (draft.response!=='no-follow-up') {
+      extra+=selectField('method','Contact method',contactMethods.map(method=>[method,method]));
+    }
+  }
+  const nextService = action==='response' && draft.response==='next-service';
+  const needsDue=(review&&draft.spring)||action==='back'||action==='escalate'||
+    ['unreachable','pending','declined'].includes(draft.response)&&['response','final'].includes(action)||
+    action==='response'&&draft.response==='work'&&!active.proposal?.spring;
+  if (needsDue||nextService||review||action==='assign'||action==='update') {
+    const dateLabel = review&&draft.spring?'Spring review date':
+      nextService?'Next service date (if known)':action==='response'&&draft.response==='work'?'Work due date':'Next follow-up date';
+    extra+=dateField(dateLabel,needsDue||action==='assign');
+  }
+  if (action==='route') {
+    extra+=selectField('dest','Send to',[['','Choose a recipient'],[CSR,CSR],[LEAD,LEAD]]);
+    if (draft.dest===LEAD) extra+=selectField('task','Team Lead next step',[['','Choose next step'],[REVIEW,'Investigate or revise proposal'],[WORK,'Carry out agreed work']]);
+  }
+  node.innerHTML='<form class="form-grid" id="case-form"><h3 tabindex="-1" id="editor-title">Update as '+esc(active.owner)+'</h3>'+
+    '<fieldset><legend>Action</legend><div class="row">'+keys.map(key=>'<button type="button" class="button" data-action="'+key+
+    '" aria-pressed="'+(action===key)+'">'+esc(actions[key])+'</button>').join('')+'</div></fieldset>'+
+    '<label>Complaint notes<textarea name="notes" placeholder="What happened, what was decided, or what does the next owner need to know?">'+esc(draft.notes)+'</textarea></label>'+
+    '<div class="fields">'+(active.owner!==OM?selectField('priority','Urgency',priorities.map(level=>[level,level])):'')+extra+'</div>'+
+    '<p class="error" id="error" role="status"></p><div><button class="button primary" type="submit">Review update</button></div></form>';
+}
+function makeUpdate() {
+  const {action,notes,priority,date,spring,method,response,dest,task}=draft;
+  const patch={}, details=[];
+  let title=actions[action];
+  const changingPriority=active.owner!==OM && action!=='ack' && priority!==active.priority;
+  if (changingPriority) {
+    patch.priority=priority;
+    details.push('Urgency: '+active.priority+' → '+priority+'.');
+  }
+  switch(action) {
+    case 'update':
+    case 'propose': {
+      if (date) patch.due=date;
+      if (teamLeadReview(action)) {
+        patch.reviewSpring=spring?date:'';
+        if (spring) details.push('Repair in Spring planned. Review '+dateLabel(date)+'.');
+      }
+      if (action==='propose') {
+        Object.assign(patch,{status:FOLLOW,owner:CSR,next:'Contact customer about proposal',
+          due:spring?'':date,proposal:{notes:notes.trim(),spring:patch.reviewSpring},reviewSpring:''});
+        title='Resolution proposed and sent to CSR';
+      } else title='Complaint updated';
+      break;
+    }
+    case 'assign':
+      Object.assign(patch,{owner:LEAD,next:active.status===OPEN?'Acknowledge receipt':'Review assigned action',due:date});
+      title='Assigned to Team Lead';
+      break;
+    case 'ack':
+      Object.assign(patch,{status:REVIEW,next:'Investigate and propose a resolution'});
+      title='Team Lead acknowledged receipt';
+      break;
+    case 'response':
+      title=responseNames[response];
+      details.push('Contact method: '+method+'.');
+      if (response==='unreachable'||response==='pending') Object.assign(patch,{next:'Follow up with customer',due:date});
+      if (response==='declined') Object.assign(patch,{owner:LEAD,status:REVIEW,next:'Review customer feedback and revise proposal',due:date,proposal:null});
+      if (response==='complete') Object.assign(patch,{status:RESOLVED,next:'Review closeout',due:'',finalComplete:true});
+      if (response==='work'||response==='next-service') {
+        const nextService=response==='next-service';
+        const springDate=nextService?'':active.proposal?.spring||'';
+        const next=nextService?'Complete agreed work at next service':
+          springDate?'Review scheduled spring repair':'Carry out agreed work';
+        Object.assign(patch,{status:WORK,owner:LEAD,next,due:springDate||date,spring:springDate,finalComplete:false});
+        if (springDate) details.push('Repair in Spring accepted. Active aging paused until spring.');
+        if (nextService) details.push('Agreed work is due at the next scheduled service.');
+      }
+      break;
+    case 'back':
+      Object.assign(patch,{status:REVIEW,owner:LEAD,next:'Review feedback and revise the plan',due:date,proposal:null,finalComplete:false});
+      break;
+    case 'verify':
+      Object.assign(patch,{status:RESOLVED,owner:CSR,spring:'',due:'',next:'Share verified outcome with customer',finalComplete:false});
+      title='Work verified and marked Resolved';
+      break;
+    case 'final':
+      title=finalResponseNames[response];
+      if (response!=='no-follow-up') details.push('Contact method: '+method+'.');
+      if (response==='declined') Object.assign(patch,{status:REVIEW,owner:LEAD,next:'Investigate outstanding issue',due:date,finalComplete:false,proposal:null});
+      else {
+        const complete=response==='complete'||response==='no-follow-up';
+        Object.assign(patch,{finalComplete:complete,due:complete?'':date,next:complete?'Close complaint':'Follow up with customer'});
+      }
+      break;
+    case 'close':
+      Object.assign(patch,{status:CLOSED,next:'',due:''});
+      title='Complaint closed';
+      break;
+    case 'escalate':
+      Object.assign(patch,{owner:OM,next:'Review escalation and record a decision',due:date});
+      title='Escalated to Operations Manager';
+      break;
+    case 'route':
+      Object.assign(patch,{owner:dest,next:dest===CSR?
+        (active.status===FOLLOW?'Follow up on the resolution with customer':active.status===RESOLVED?'Complete final customer follow-up':'Follow up on management decision'):
+        (task===WORK?'Carry out agreed work':'Investigate or revise the proposal')});
+      if (dest===LEAD) {
+        patch.status=task;
+        if (task===REVIEW) { patch.proposal=null; patch.finalComplete=false; }
+      }
+      title='Management decision recorded and sent to '+dest;
+      break;
+  }
+  if (patch.owner && patch.owner!==active.owner) details.push('Assigned to '+patch.owner+'.');
+  if (patch.status && patch.status!==active.status) details.push('Status: '+active.status+' → '+patch.status+'.');
+  if (patch.due) details.push('Due '+dateLabel(patch.due)+'.');
+  if (notes.trim()) details.push(notes.trim());
+  return {title,detail:details.join('\n'),patch};
+}
+$('case-body').addEventListener('input',event=>{
+  const field=event.target;
+  if (field.name in draft) draft[field.name]=field.type==='checkbox'?field.checked:field.value;
+});
+$('case-body').addEventListener('change',event=>{
+  const field=event.target;
+  if (field.name in draft) draft[field.name]=field.type==='checkbox'?field.checked:field.value;
+  if (['spring','response','dest'].includes(field.name)) {
+    renderComposer();
+    $('case-form').elements.namedItem(field.name)?.focus();
+  }
+});
+$('case-body').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.target;
+  if (form.id!=='case-form'||pending) return;
+  const noFollowUp=draft.action==='final'&&draft.response==='no-follow-up';
+  const noteRequired=!noFollowUp && (draft.action!=='update'||(draft.priority===active.priority&&!draft.date));
+  if (noteRequired&&!draft.notes.trim()) {
+    $('error').textContent='Add a note before reviewing this update.';
+    form.elements.notes.focus();
+    return;
+  }
+  pending=makeUpdate();
+  renderComposer();
+  $('review-title').focus();
+});
+$('case-body').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.action) {
+    if (draft.action===button.dataset.action) return;
+    const sharedReview=teamLeadReview(draft.action)&&teamLeadReview(button.dataset.action);
+    draft.action=button.dataset.action;
+    if (!sharedReview) draft.date=teamLeadReview(draft.action)?active.reviewSpring||'':'';
+    draft.response=''; draft.method='Call';
+    renderComposer();
+    $('composer').querySelector('[aria-pressed="true"]').focus();
+  } else if (button.dataset.click==='ack') {
+    pending=makeUpdate(); renderComposer(); $('review-title').focus();
+  } else if (button.dataset.click==='cancel') {
+    pending=null; renderComposer(); $('editor-title')?.focus();
+  } else if (button.dataset.click==='confirm'&&pending) {
+    const entry=pending;
+    pending=null;
+    active.history.push({actor:active.owner,at:clock(),title:entry.title,detail:entry.detail});
+    Object.assign(active,entry.patch);
+    clearDraft();
+    renderList(); renderCase();
+    ($('editor-title')||$('composer').querySelector('button')||$('close-panel')).focus();
+  }
+});
+$('status').innerHTML=opt('','All statuses')+filters.map(([key,label])=>opt(key,label)).join('')+
+  statuses.map(status=>opt(status,status)).join('');
+$('team').innerHTML=opt('','All Team Leads')+['North Route','South Route'].map(team=>opt(team,team)).join('');
+for (const id of ['search','status','team','sort']) $(id).addEventListener(id==='search'?'input':'change',renderList);
+$('metrics').addEventListener('click',event=>{
+  const button=event.target.closest('[data-filter]');
+  if (!button) return;
+  $('status').value=$('status').value===button.dataset.filter?'':button.dataset.filter;
+  renderList();
+  $('metrics').querySelector('[data-filter="'+button.dataset.filter+'"]').focus();
+});
+$('rows').addEventListener('click',event=>{
+  const button=event.target.closest('[data-id]');
+  if (button) openCase(Number(button.dataset.id),button);
+});
+$('close-panel').addEventListener('click',()=>$('case').close());
+$('case').addEventListener('close',()=>{
+  const button=$('rows').querySelector('[data-id="'+focusRow?.dataset.id+'"]');
+  (button||$('status')).focus();
+});
+$('reset').addEventListener('click',reset);
+reset();
+</script>
+</body>
+</html>
